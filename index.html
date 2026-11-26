@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Cosmo Private</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- BOOT LOADER (Prevents gateway flash while restoring active session) -->
+    <div id="boot-screen" class="boot-screen">
+      <div class="boot-spinner" aria-label="Loading"></div>
+    </div>
+
+    <!-- UNAUTHENTICATED LANDING GATEWAY -->
+    <main id="view-gateway" class="gateway hidden">
+      <div class="gateway-glow" aria-hidden="true"></div>
+      <div class="gateway-grid" aria-hidden="true"></div>
+
+      <section class="gateway-hero">
+        <div class="pill-badge font-mono">
+          <span class="dot-violet"></span>
+          Private Access • Invite Only
+        </div>
+
+        <div style="margin-top: 24px">
+          <div class="brand-row">
+            <div class="brand-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path
+                  d="M12 2.75L20 7.375V16.625L12 21.25L4 16.625V7.375L12 2.75Z"
+                  stroke="url(#cosmoHex)"
+                  stroke-width="1.65"
+                  stroke-linejoin="round"
+                />
+                <circle cx="12" cy="12" r="2.6" fill="#E4E4E7" />
+                <defs>
+                  <linearGradient id="cosmoHex" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A78BFA" />
+                    <stop offset="1" stop-color="#22D3EE" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="brand-title">Cosmo Private</span>
+          </div>
+        </div>
+
+        <h1 class="hero-heading">Private Software &amp; Utility Vault</h1>
+        <p class="hero-sub">
+          An exclusive repository of curated desktop utilities, performance builds, and verified tools. Sign in or redeem an invite key to continue.
+        </p>
+
+        <div class="hero-actions">
+          <button id="btn-open-login" type="button" class="btn btn-primary" style="min-width: 148px">
+            <span>Login</span>
+            <i data-lucide="arrow-right" style="width: 16px; height: 16px"></i>
+          </button>
+          <button id="btn-open-signup" type="button" class="btn btn-secondary" style="min-width: 148px">
+            <i data-lucide="key-round" style="width: 16px; height: 16px; color: #a78bfa"></i>
+            <span>Sign Up</span>
+          </button>
+        </div>
+
+        <div class="hero-footer font-mono">
+          <i data-lucide="shield-check" style="width: 14px; height: 14px"></i>
+          <span>ENCRYPTED DISTRIBUTION • KEY-GATED ENTRY</span>
+        </div>
+      </section>
+
+      <!-- MEMBER VOUCHES SHOWCASE -->
+      <section id="gateway-vouches-section" class="vouches-section hidden">
+        <div class="vouches-header">
+          <div>
+            <h2 class="vouches-title">Member Vouches</h2>
+          </div>
+          <div id="vouches-rating-pill" class="rating-summary font-mono">
+            <i data-lucide="star" class="star-on" style="width: 13px; height: 13px"></i>
+            <span>5.0 / 5.0</span>
+          </div>
+        </div>
+
+        <div id="public-vouches-grid" class="vouches-grid"></div>
+      </section>
+    </main>
+
+    <!-- AUTHENTICATED APP SHELL (Mounted dynamically only after server verification) -->
+    <div id="app-shell" class="hidden"></div>
+
+    <!-- GLASSMORPHIC AUTH MODAL (LOGIN / SIGN UP) -->
+    <div id="auth-modal" class="modal-backdrop hidden">
+      <div class="modal-card animate-in" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div>
+            <p id="auth-eyebrow" class="eyebrow font-mono">Member Access</p>
+            <h2 id="auth-title" class="modal-title">Sign in to Cosmo Private</h2>
+          </div>
+          <button id="btn-close-auth" type="button" class="icon-btn" aria-label="Close">
+            <i data-lucide="x" style="width: 16px; height: 16px"></i>
+          </button>
+        </div>
+
+        <form id="auth-form" class="form-stack">
+          <div>
+            <label class="field-label">Username</label>
+            <div class="input-wrap">
+              <i data-lucide="user" class="input-icon" style="width: 15px; height: 15px"></i>
+              <input id="auth-username" type="text" required placeholder="e.g. ryze" class="input with-icon" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">Password</label>
+            <div class="input-wrap">
+              <i data-lucide="lock" class="input-icon" style="width: 15px; height: 15px"></i>
+              <input id="auth-password" type="password" required placeholder="••••••••••••" class="input with-icon with-right" />
+              <button id="btn-toggle-pass" type="button" class="input-right-btn" aria-label="Toggle password">
+                <i data-lucide="eye" style="width: 15px; height: 15px"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="auth-invite-group" class="hidden">
+            <label class="field-label">
+              <span>Custom Invite Key</span>
+              <span class="font-mono" style="font-size: 11px; color: var(--subtle)">COSMO-XXXX-XXXX</span>
+            </label>
+            <div class="key-row">
+              <div class="input-wrap" style="flex: 1">
+                <i data-lucide="key-round" class="input-icon" style="width: 15px; height: 15px"></i>
+                <input
+                  id="auth-invite-key"
+                  type="text"
+                  placeholder="COSMO-XXXX-XXXX"
+                  class="input with-icon font-mono"
+                  style="text-transform: uppercase"
+                />
+              </div>
+              <button id="btn-verify-key" type="button" class="btn btn-secondary btn-sm">
+                Verify
+              </button>
+            </div>
+            <p id="key-verify-feedback" class="hidden" style="margin: 6px 0 0; font-size: 12px"></p>
+          </div>
+
+          <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px">
+            Authenticate
+          </button>
+        </form>
+
+        <div class="modal-footer">
+          <span id="auth-switch-hint">Have an invite key?</span>
+          <button id="btn-switch-auth" type="button" class="link-btn">Redeem Invite</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
